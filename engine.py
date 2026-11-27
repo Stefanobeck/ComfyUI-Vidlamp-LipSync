@@ -263,6 +263,7 @@ class LipSyncEngine:
         """One frame (kk = position in the result) with the area that is replaced in red: for the live preview."""
         return self.preview(frames, incolla, area, every=1, solo=kk)[0]
 
+    @torch.no_grad()
     def preview(self, frames: torch.Tensor, incolla: dict, area: str = "mouth and jaw", every: int = 1, solo=None):
         """What the node found, drawn on the frames: the area that is replaced (red), the outline of the face found
         by MediaPipe (green), the three points the face is aligned on (yellow: the two eyebrows, the nose).
