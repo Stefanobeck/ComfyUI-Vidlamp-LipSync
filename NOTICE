@@ -1,0 +1,19 @@
+Vidlamp Lip Sync (ComfyUI node)
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This node contains code from:
+  * LatentSync, Copyright (c) 2024 Bytedance Ltd. and/or its affiliates, Apache License 2.0
+    https://github.com/bytedance/LatentSync
+    (folders latentsync/models, latentsync/whisper, latentsync/utils, configs/unet; changed by Vidlamp: the audio is
+    read from a waveform instead of through the ffmpeg program, the training helpers are removed)
+  * ComfyUI-LatentSyncEnhanced by GuardSkill, Apache License 2.0
+    https://github.com/GuardSkill/ComfyUI-LatentSyncEnhanced
+  * Whisper by OpenAI, MIT License (latentsync/whisper/whisper)
+  * the alignment code adapted in LatentSync from StyleSync and MuseTalk (see the headers of the files)
+
+Models downloaded separately, each with its own license:
+  * LatentSync 1.6 / 1.5 weights (ByteDance): OpenRAIL++-M. The use restrictions of that license apply to whoever
+    uses the node (no deceptive deepfakes, harassment, disinformation...).
+  * Whisper tiny (OpenAI): MIT.  * sd-vae-ft-mse (Stability AI): MIT.
+  * MediaPipe Face Landmarker (Google): Apache 2.0.
+This node does NOT use InsightFace models.

@@ -1,0 +1,9 @@
+diffusers>=0.24.0
+accelerate
+omegaconf
+einops
+kornia
+mediapipe>=0.10.14
+opencv-python-headless
+transformers
+tqdm
