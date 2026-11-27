@@ -201,7 +201,10 @@ class LipSyncEngine:
                 lat = self.scheduler.step(eps, t, lat, eta=0.0).prev_sample
                 fatto += 1
                 if progress is not None:
-                    progress(fatto, totale)
+                    # (27/11/2026) il fotogramma del blocco con la zona rifatta in rosso, per l'anteprima dal vivo: chi
+                    # riceve la funzione la chiama solo se la mostra (disegnarla costa un fotogramma)
+                    kk = a + min(f - 1, (fatto - 1) % len(timesteps) * f // len(timesteps))
+                    progress(fatto, totale, lambda kk=kk: self.zona(frames, incolla, area, kk))
 
             lat = rearrange(lat / VAE_SCALE, "b c f h w -> (b f) c h w")
             dec = torch.cat([self.vae.decode(lat[j:j + VAE_CHUNK]).sample for j in range(0, f, VAE_CHUNK)])
@@ -256,7 +259,11 @@ class LipSyncEngine:
         return alpha
 
     @torch.no_grad()
-    def preview(self, frames: torch.Tensor, incolla: dict, area: str = "mouth and jaw", every: int = 1):
+    def zona(self, frames: torch.Tensor, incolla: dict, area: str, kk: int):
+        """One frame (kk = position in the result) with the area that is replaced in red: for the live preview."""
+        return self.preview(frames, incolla, area, every=1, solo=kk)[0]
+
+    def preview(self, frames: torch.Tensor, incolla: dict, area: str = "mouth and jaw", every: int = 1, solo=None):
         """What the node found, drawn on the frames: the area that is replaced (red), the outline of the face found
         by MediaPipe (green), the three points the face is aligned on (yellow: the two eyebrows, the nose).
         every: 1 = all the frames, 5 = one frame every 5 (lighter)."""
@@ -264,7 +271,8 @@ class LipSyncEngine:
         dev = self.device
         alpha_crop = self._alpha_crop(incolla["fh"], incolla["fw"], dev)
         fuori = []
-        for kk in range(0, len(incolla["indici"]), max(1, int(every))):
+        quali = [solo] if solo is not None else range(0, len(incolla["indici"]), max(1, int(every)))
+        for kk in quali:
             img = frames[incolla["indici"][kk]].clone()
             if kk in incolla["senza"]:
                 img = img * 0.5                                   # no face in this frame: left as it is, shown darker

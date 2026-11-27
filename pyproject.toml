@@ -1,7 +1,7 @@
 [project]
 name = "vidlamp-lipsync"
 description = "Lip sync for ComfyUI: a video with a person + any audio -> the same video saying that audio. Only the mouth area changes, the rest of every frame stays the original pixel. LatentSync 1.6 / 1.5, face found with MediaPipe, no ffmpeg needed."
-version = "0.1.0"
+version = "0.1.1"
 license = { file = "LICENSE" }
 dependencies = ["diffusers>=0.24.0", "accelerate", "omegaconf", "einops", "kornia", "mediapipe>=0.10.14", "opencv-python-headless", "transformers", "tqdm"]
 

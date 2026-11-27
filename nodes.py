@@ -106,10 +106,21 @@ class VidlampLipSync:
 
         barra = {}
 
-        def avanza(fatto, totale):
+        def avanza(fatto, totale, disegna=None):
             mm.throw_exception_if_processing_interrupted()
             if "b" not in barra:
                 barra["b"] = comfy.utils.ProgressBar(totale)
+            # (27/11/2026) nell'anteprima dal vivo: il fotogramma con la zona che si rifa' in rosso
+            if disegna is not None:
+                try:
+                    from PIL import Image
+                    img = (disegna().clamp(0, 1) * 255).round().to(torch.uint8).numpy()
+                    h, w = img.shape[:2]
+                    piccola = Image.fromarray(img).resize((448, max(2, round(h * 448 / w))))
+                    barra["b"].update_absolute(fatto, totale, ("JPEG", piccola, 448))
+                    return
+                except Exception:  # noqa: BLE001 - l'anteprima non deve mai fermare il lavoro
+                    pass
             barra["b"].update_absolute(fatto, totale)
 
         try:
