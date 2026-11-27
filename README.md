@@ -9,6 +9,24 @@ A video with a person + any audio -> the same video with the mouth saying that a
 - Face found with **MediaPipe** (Apache 2.0), on the CPU.
 - Model: **LatentSync 1.6** (12 GB video cards) or **1.5** (8 GB).
 
+## Credits: where this comes from
+
+This node stands on other people's work. It is **not affiliated with, nor endorsed by**, any of them.
+
+- **[LatentSync](https://github.com/bytedance/LatentSync)** by ByteDance: the lip sync model and its code
+  (Apache 2.0). All the lip sync quality comes from their research. The folders `latentsync/` and `configs/` are
+  their code, with small changes listed in [NOTICE](NOTICE).
+- **[ComfyUI-LatentSyncEnhanced](https://github.com/GuardSkill/ComfyUI-LatentSyncEnhanced)** by GuardSkill
+  (Apache 2.0): our starting point for running LatentSync inside ComfyUI, and the idea of leaving frames without a
+  face untouched.
+- **[ComfyUI-LatentSyncWrapper](https://github.com/ShmuelRonen/ComfyUI-LatentSyncWrapper)** by ShmuelRonen: the
+  wrapper that first brought LatentSync to ComfyUI. If you want the full-featured LatentSync nodes, use theirs.
+- **[Whisper](https://github.com/openai/whisper)** by OpenAI (MIT), **[MediaPipe](https://github.com/google-ai-edge/mediapipe)**
+  Face Landmarker by Google (Apache 2.0), and the alignment code that LatentSync adapted from StyleSync and MuseTalk.
+
+What is ours: pasting back only the mouth area into the original frames, reading the audio without ffmpeg, the
+MediaPipe face finder, the Face Fix nodes and the live preview. Found a missing credit? Open an issue and we fix it.
+
 ## Nodes
 - **Load Lip Sync Model (Vidlamp)**
 - **Lip Sync: make the video say this audio (Vidlamp)**: `images` + `audio` -> `images`, `audio`, `faces`
@@ -27,4 +45,4 @@ ComfyUI/models/mediapipe/face_landmarker.task
 `models/checkpoints/LatentSync-1.6` (the place other LatentSync nodes use) is found too.
 
 ## Licenses
-Code: Apache 2.0 (see NOTICE). LatentSync weights: OpenRAIL++-M, with its use restrictions.
+Code: Apache 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE), which lists the third-party code file by file). LatentSync weights: OpenRAIL++-M, with its use restrictions.
