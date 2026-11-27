@@ -1,5 +1,7 @@
 # Vidlamp Lip Sync (ComfyUI)
 
+> Part of **[Vidlamp](https://github.com/Stefanobeck/vidlamp)**, the free app that turns ComfyUI into a simple studio for images, videos, music and voices. These nodes work in any ComfyUI, with or without Vidlamp.
+
 A video with a person + any audio -> the same video with the mouth saying that audio.
 
 - **Only the mouth area changes.** Every other pixel of every frame is the original one: no loss of quality on the
@@ -43,6 +45,20 @@ ComfyUI/models/latentsync/LatentSync-1.6/vae/config.json + diffusion_pytorch_mod
 ComfyUI/models/mediapipe/face_landmarker.task
 ```
 `models/checkpoints/LatentSync-1.6` (the place other LatentSync nodes use) is found too.
+
+## About Vidlamp
+
+[Vidlamp](https://github.com/Stefanobeck/vidlamp) is a free Windows app that sits on top of ComfyUI and turns it into
+a simple studio. Each job is a tool with a clear name ("Animate an image", "Edit an image with an instruction",
+"Upscale and restore") and a short form: you give a photo, write a few words, press **Create**. Vidlamp builds the
+workflow, runs it in your own ComfyUI and puts the result in a gallery. Images, videos, music and voices; everything
+runs on your PC, and your files stay there.
+
+Vidlamp uses these nodes in its lip sync and face tools. We publish the nodes on their own so that anyone can use them in their workflows.
+
+[Download Vidlamp](https://github.com/Stefanobeck/vidlamp/releases) ·
+[Tutorials on YouTube](https://www.youtube.com/@tutorial3d) ·
+[Support the project on Patreon](https://www.patreon.com/c/stefanobeck)
 
 ## Licenses
 Code: Apache 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE), which lists the third-party code file by file). LatentSync weights: OpenRAIL++-M, with its use restrictions.
